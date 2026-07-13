@@ -15,7 +15,7 @@
   --shadow: 0 18px 40px rgba(25, 21, 16, 0.12);
   --radius: 8px;
   --sidebar: 280px;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 * {
@@ -24,6 +24,8 @@
 
 html {
   min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -34,6 +36,9 @@ body {
   font-family: var(--font);
   font-size: 15px;
   letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 button,
@@ -41,6 +46,39 @@ input,
 select,
 textarea {
   font: inherit;
+  line-height: 1.2;
+}
+
+button,
+input[type="button"],
+input[type="submit"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #77624a 50%),
+    linear-gradient(135deg, #77624a 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 1px),
+    calc(100% - 12px) calc(50% - 1px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 34px;
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  -webkit-appearance: auto;
+  appearance: auto;
+  width: auto;
 }
 
 button {
@@ -83,7 +121,7 @@ label {
   gap: 7px;
   color: #3e3831;
   font-size: 0.9rem;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .hidden {
@@ -174,7 +212,7 @@ label {
   margin: 0;
   color: var(--muted);
   font-size: 0.74rem;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -289,13 +327,18 @@ label {
 .button,
 .icon-button,
 .segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 40px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface-strong);
   color: var(--ink);
   padding: 9px 13px;
-  font-weight: 750;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
 }
 
@@ -340,10 +383,8 @@ label {
 .surface {
   border: 1px solid rgba(119, 98, 74, 0.2);
   border-radius: var(--radius);
-  background: rgba(255, 253, 248, 0.86);
+  background: #fffdf8;
   box-shadow: var(--shadow);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
 }
 
 .calendar-surface {
@@ -405,6 +446,85 @@ label {
   gap: 6px;
 }
 
+.calendar-show-bulk {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calendar-show-bulk label {
+  min-width: 180px;
+  max-width: 260px;
+  flex: 1 1 220px;
+}
+
+.calendar-show-bulk .button {
+  white-space: nowrap;
+}
+
+.calendar-event-bulk-edit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(119, 98, 74, 0.22);
+  border-radius: 8px;
+  background: rgba(255, 251, 243, 0.92);
+}
+
+.calendar-event-bulk-edit.is-active {
+  border-color: rgba(141, 31, 45, 0.44);
+  box-shadow: 0 0 0 1px rgba(141, 31, 45, 0.2);
+}
+
+@supports (color: color-mix(in srgb, black 50%, white)) {
+  .calendar-event-bulk-edit.is-active {
+  border-color: color-mix(in srgb, var(--accent) 30%, rgba(119, 98, 74, 0.22));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+}
+
+.calendar-event-bulk-edit-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2f2a24;
+}
+
+.calendar-event-bulk-edit-head strong {
+  font-size: 0.84rem;
+}
+
+.calendar-selection-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(119, 98, 74, 0.12);
+  color: #5d4b39;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.calendar-event-bulk-edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calendar-event-bulk-edit-actions .button {
+  white-space: nowrap;
+}
+
 .period-title {
   min-width: 220px;
   text-align: center;
@@ -435,6 +555,40 @@ label {
 .calendar-root {
   min-height: 620px;
   overflow: auto;
+}
+
+.calendar-show-summary {
+  border-top: 1px solid var(--line);
+  padding: 14px 16px;
+  background: rgba(255, 253, 248, 0.7);
+}
+
+.calendar-show-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.calendar-show-summary-head h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.calendar-show-summary-list {
+  max-height: 220px;
+  overflow: auto;
+}
+
+.calendar-show-summary-list ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.calendar-show-summary-list li {
+  margin: 0 0 8px;
+  color: #2f2a24;
 }
 
 .calendar-root.is-agenda-view {
@@ -526,6 +680,12 @@ label {
   background: var(--event-color, var(--accent));
   text-align: left;
   box-shadow: 0 12px 20px rgba(26, 21, 18, 0.16);
+}
+
+.event-card.is-selected,
+.month-event.is-selected {
+  outline: 2px solid #ffffff;
+  box-shadow: 0 0 0 3px var(--accent-2), 0 12px 20px rgba(26, 21, 18, 0.18);
 }
 
 .event-card strong,
@@ -700,7 +860,7 @@ label {
 }
 
 @page {
-  margin: 0;
+  margin: 10mm;
   @top-left { content: none; }
   @top-center { content: none; }
   @top-right { content: none; }
@@ -717,7 +877,10 @@ label {
     color: #000 !important;
   }
 
-  .app-shell,
+  body {
+    padding-top: 6mm !important;
+  }
+
   .sidebar,
   .topbar,
   .button,
@@ -735,6 +898,11 @@ label {
 
   .print-header {
     display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
+    padding-top: 2mm;
   }
 }
 
@@ -1064,6 +1232,23 @@ label {
   font-size: 0.9rem;
 }
 
+.show-attachment-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-left: 8px;
+}
+
+.show-attachment-thumb {
+  display: block;
+  margin-top: 8px;
+  max-width: 180px;
+  max-height: 120px;
+  border-radius: 6px;
+  border: 1px solid #d8d3cc;
+  object-fit: cover;
+}
+
 .tag-list {
   display: flex;
   gap: 6px;
@@ -1245,6 +1430,13 @@ label {
   gap: 12px;
   flex-wrap: wrap;
   margin-bottom: 16px;
+}
+
+.report-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .row-item {
@@ -1456,6 +1648,36 @@ label {
     min-width: 0;
   }
 
+  .calendar-show-bulk {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-event-bulk-edit {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-event-bulk-edit-head,
+  .calendar-event-bulk-edit-actions {
+    width: 100%;
+  }
+
+  .calendar-event-bulk-edit-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .calendar-event-bulk-edit-actions .button {
+    width: 100%;
+  }
+
+  .calendar-show-bulk label {
+    min-width: 0;
+    max-width: none;
+    flex: 1 1 auto;
+  }
+
   .segmented-control {
     justify-content: space-between;
   }
@@ -1513,6 +1735,10 @@ label {
     color: #000 !important;
   }
 
+  body {
+    padding-top: 6mm !important;
+  }
+
   .sidebar,
   .topbar,
   .top-actions,
@@ -1522,11 +1748,11 @@ label {
   }
 
   .app-shell {
-    display: block;
+    display: block !important;
   }
 
   .workspace {
-    padding: 0;
+    padding: 4mm 0 0 0 !important;
     margin: 0;
   }
 
@@ -1546,9 +1772,11 @@ label {
   .print-header {
     display: flex !important;
     align-items: center;
+    justify-content: center;
     gap: 16px;
     margin-bottom: 18px;
-    padding: 0;
+    padding: 2mm 0 0 0;
+    text-align: center;
   }
 
   .print-logo {
@@ -1562,7 +1790,7 @@ label {
   .request-print-logo {
     display: flex;
     justify-content: center;
-    margin-bottom: 10px;
+    margin: 2mm 0 10px;
   }
 
   .request-print-logo img {
@@ -1585,7 +1813,19 @@ label {
   }
 
   .section-panel[data-section-panel="expenses"] .panel-heading,
-  .section-panel[data-section-panel="expenses"] .form-grid {
+  .section-panel[data-section-panel="expenses"] .form-grid,
+  .notes-card {
+    display: none !important;
+  }
+
+  .section-panel[data-section-panel="expenses"] .expense-report-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 0 !important;
+  }
+
+  .section-panel[data-section-panel="expenses"] .report-actions .button {
     display: none !important;
   }
 
@@ -1633,6 +1873,11 @@ label {
   font-size: 12px;
   color: #666;
   margin-top: 5px;
+}
+
+.document-meta-line {
+  font-size: 12px;
+  margin-top: 4px;
 }
 
 .document-section {
@@ -1684,6 +1929,13 @@ label {
   font-size: 11px;
   text-align: center;
   color: #333;
+  white-space: nowrap;
+}
+
+.technical-file-info {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .empty-state {

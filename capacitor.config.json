@@ -1,0 +1,6 @@
+{
+  "appId": "com.theatermanager.app",
+  "appName": "TheaterManager",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

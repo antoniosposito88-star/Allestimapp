@@ -11,7 +11,7 @@
     <link rel="apple-touch-icon" href="Logo.png">
     <link rel="manifest" href="manifest.json">
     <title>Ufficio Allestimenti</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20260703-1">
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -136,7 +136,7 @@
                 <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path>
               </svg>
             </span>
-            Dati
+            Archivio
           </button>
         </nav>
 
@@ -190,6 +190,20 @@
                 <select id="calendarRoomFilter"><option value="">Tutte le sale</option></select>
               </label>
 
+              <div class="calendar-show-bulk" aria-label="Ricerca spettacolo in calendario">
+                <label>
+                  Spettacolo
+                  <select id="calendarShowSelect">
+                    <option value="">Seleziona spettacolo</option>
+                  </select>
+                </label>
+                <button class="button button-danger button-icon" type="button" id="deleteShowFromCalendarButton" disabled aria-label="Elimina da tutte le date" title="Elimina da tutte le date">
+                  <svg class="trash-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M9 3h6l1 2h5v2H3V5h5l1-2zm1 6h2v9h-2V9zm4 0h2v9h-2V9zM6 9h12l-1 12H7L6 9z"></path>
+                  </svg>
+                </button>
+              </div>
+
               <div class="segmented-control" role="group" aria-label="Vista calendario">
                 <button class="segment is-active" type="button" data-view="day">Giorno</button>
                 <button class="segment" type="button" data-view="week">Settimana</button>
@@ -201,28 +215,28 @@
             <div class="color-legend calendar-legend" id="calendarColorLegend"></div>
 
             <div class="calendar-root" id="calendarRoot"></div>
+
+            <div class="calendar-event-bulk-edit" id="calendarEventBulkEdit" aria-label="Modifica multipla eventi">
+              <div class="calendar-event-bulk-edit-head">
+                <strong>Modifica multipla</strong>
+                <span id="calendarSelectionStatus" class="calendar-selection-status">0 selezionati</span>
+              </div>
+              <div class="calendar-event-bulk-edit-actions">
+                <button class="button button-muted" type="button" id="toggleCalendarSelectionModeButton">Selezione multipla</button>
+                <button class="button button-primary" type="button" id="editSelectedCalendarEventsButton" disabled>Modifica selezionati</button>
+                <button class="button button-muted" type="button" id="clearSelectedCalendarEventsButton" disabled>Svuota selezione</button>
+              </div>
+            </div>
+
+            <div class="calendar-show-summary hidden" id="calendarShowSummary">
+              <div class="calendar-show-summary-head">
+                <h4 id="calendarShowSummaryTitle">Resoconto date spettacolo</h4>
+                <button class="button button-muted" type="button" id="printCalendarShowSummaryButton" disabled>Stampa elenco date</button>
+              </div>
+              <div id="calendarShowSummaryList" class="calendar-show-summary-list"></div>
+            </div>
           </div>
         </section>
-
-        <!-- Appunti rapidi -->
-        <div class="surface notes-card" id="notesCard">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">Appunti</p>
-              <h3>Note rapide</h3>
-            </div>
-          </div>
-          <div class="notes-body">
-            <label>
-              Nuovo appunto
-              <textarea id="noteText" rows="2" placeholder="Scrivi qui un appunto..."></textarea>
-            </label>
-            <div class="form-actions">
-              <button class="button button-primary" type="button" id="addNoteButton">Aggiungi appunto</button>
-            </div>
-            <div id="notesList" class="notes-list"></div>
-          </div>
-        </div>
 
         <section class="section-panel" data-section-panel="shows">
           <div class="surface">
@@ -283,18 +297,22 @@
                 <label>
                   Scheda Tecnica
                   <input type="file" id="showAttachmentTechnical" accept=".pdf,.doc,.docx,image/*">
+                  <div id="showAttachmentTechnicalInfo" class="file-info hidden"></div>
                 </label>
                 <label>
                   Bozzetto Scena
                   <input type="file" id="showAttachmentScene" accept=".pdf,.doc,.docx,image/*">
+                  <div id="showAttachmentSceneInfo" class="file-info hidden"></div>
                 </label>
                 <label>
                   Pianta Luci
                   <input type="file" id="showAttachmentLighting" accept=".pdf,.doc,.docx,image/*">
+                  <div id="showAttachmentLightingInfo" class="file-info hidden"></div>
                 </label>
                 <label>
                   Bozzetti Costumi
                   <input type="file" id="showAttachmentCostume" accept=".pdf,.doc,.docx,image/*">
+                  <div id="showAttachmentCostumeInfo" class="file-info hidden"></div>
                 </label>
               </div>
               <div class="detail-section form-section">
@@ -324,15 +342,29 @@
                     </select>
                   </label>
                   <label>
+                    Nota spesa
+                    <select id="showExpenseNoteNumber">
+                      <option value="1">Nota 1</option>
+                      <option value="2">Nota 2</option>
+                    </select>
+                  </label>
+                  <label>
                     Data acquisto
                     <input id="showExpensePurchaseDate" type="date">
+                  </label>
+                  <label>
+                    Negozio
+                    <input id="showExpenseStore" type="text" autocomplete="off" placeholder="Es. Ferramenta Rossi">
                   </label>
                   <label>
                     Dettaglio spesa
                     <input id="showExpenseDetail" type="text" autocomplete="off" placeholder="Es. materiali, trasporto, cibo">
                   </label>
                 </div>
-                <button class="button button-muted" type="button" id="addShowExpenseButton">Aggiungi spesa</button>
+                <div class="report-actions">
+                  <button class="button button-muted" type="button" id="addShowExpenseButton">Aggiungi spesa</button>
+                  <button class="button button-muted hidden" type="button" id="cancelShowExpenseEditButton">Annulla modifica spesa</button>
+                </div>
                 <div id="showExpenseList" class="assignment-grid"></div>
                 <div class="form-summary">Totale spese: <strong id="showExpenseTotal">€ 0,00</strong></div>
               </div>
@@ -365,6 +397,17 @@
                 Nota spesa
                 <input id="expenseReportNoteNumber" type="number" min="1" inputmode="numeric" placeholder="Numero nota spesa">
               </label>
+              <label>
+                Consegnata in amministrazione
+                <select id="expenseReportDeliveredAdmin">
+                  <option value="no">No</option>
+                  <option value="yes">Si</option>
+                </select>
+              </label>
+              <label>
+                Data consegna
+                <input id="expenseReportDeliveredAdminDate" type="date">
+              </label>
             </div>
 
             <div class="surface expense-report-card">
@@ -374,9 +417,24 @@
               </div>
               <div class="report-header">
                 <h4 id="expenseReportTitle">Nessuno spettacolo selezionato</h4>
-                <div class="form-summary">Totale spese: <strong id="expenseReportTotal">€ 0,00</strong></div>
+                <div class="report-actions">
+                  <div class="form-summary">Totale spese: <strong id="expenseReportTotal">€ 0,00</strong></div>
+                  <button class="button button-primary" type="button" id="printExpenseReportButton">Stampa nota spese</button>
+                </div>
               </div>
               <div id="expenseReportList" class="assignment-grid"></div>
+            </div>
+
+            <div class="surface expense-report-card">
+              <div class="report-header">
+                <h4>Elenco rendicontativo spettacoli</h4>
+                <div class="report-actions">
+                  <button class="button button-muted" type="button" id="selectAllExpenseSummaryShowsButton">Seleziona tutti</button>
+                  <button class="button button-muted" type="button" id="clearAllExpenseSummaryShowsButton">Deseleziona tutti</button>
+                  <button class="button button-primary" type="button" id="printExpenseSummaryButton">Stampa elenco rendicontativo</button>
+                </div>
+              </div>
+              <div id="expenseSummaryShowList" class="assignment-grid"></div>
             </div>
           </div>
         </section>
@@ -704,17 +762,32 @@
                     <option value="gare">Gare</option>
                     <option value="noleggio">Noleggio</option>
                     <option value="trasporto">Trasporto</option>
+                    <option value="servizio">Servizio</option>
                   </select>
                 </label>
                 <label>
                   Numero richiesta
-                  <input id="requestNumber" type="text" autocomplete="off" placeholder="Es. ACQ-2024-001">
+                  <input id="requestNumber" type="text" autocomplete="off" placeholder="Es. 15/2026">
+                </label>
+                <label>
+                  Titolo richiesta
+                  <input id="requestTitle" type="text" autocomplete="off" placeholder="Es. Rinnovo noleggio audio">
                 </label>
               </div>
               <label>
                 Data richiesta
                 <input id="requestDate" type="date" required>
               </label>
+              <div class="form-grid">
+                <label>
+                  Richiedente (opzionale)
+                  <input id="requestRequester" type="text" autocomplete="off" placeholder="Nome del richiedente">
+                </label>
+                <label>
+                  Ufficio richiedente (opzionale)
+                  <input id="requestOffice" type="text" autocomplete="off" placeholder="Es. Direzione Allestimento Scenico">
+                </label>
+              </div>
               <div class="form-grid">
                 <label>
                   Fornitore / Ditta
@@ -742,6 +815,23 @@
                   <input id="requestEmail" type="email" autocomplete="off">
                 </label>
               </div>
+              <div class="detail-section">
+                <h4>Firme aggiuntive (opzionali)</h4>
+                <div class="form-grid">
+                  <label>
+                    Firma 1 (nome/ruolo)
+                    <input id="requestAdditionalSignature1" type="text" autocomplete="off" placeholder="Es. Sovrintendente">
+                  </label>
+                  <label>
+                    Firma 2 (nome/ruolo)
+                    <input id="requestAdditionalSignature2" type="text" autocomplete="off" placeholder="Es. Responsabile Tecnico">
+                  </label>
+                  <label>
+                    Firma 3 (nome/ruolo)
+                    <input id="requestAdditionalSignature3" type="text" autocomplete="off" placeholder="Es. Coordinatore Logistica">
+                  </label>
+                </div>
+              </div>
               <label>
                 Descrizione/Oggetto richiesta
                 <textarea id="requestDescription" rows="3" placeholder="Descrizione dettagliata della richiesta" required></textarea>
@@ -754,6 +844,22 @@
                 Note aggiuntive
                 <textarea id="requestNotes" rows="3" placeholder="Note, termini di pagamento, scadenze, ecc."></textarea>
               </label>
+              <div class="detail-section">
+                <h4>Preventivo allegato (opzionale)</h4>
+                <div class="form-grid">
+                  <label>
+                    Seleziona preventivo esistente
+                    <select id="requestQuote">
+                      <option value="">Nessun preventivo</option>
+                    </select>
+                  </label>
+                  <label>
+                    Oppure carica un preventivo
+                    <input id="requestQuoteFile" type="file" accept=".pdf,.xlsx,.xls,.doc,.docx,.jpg,.png" aria-label="Carica file preventivo">
+                  </label>
+                </div>
+                <div id="requestQuotePreview" class="file-preview-container"></div>
+              </div>
               <div class="form-actions">
                 <button class="button button-muted" type="button" id="cancelRequestForm">Annulla</button>
                 <button class="button button-primary" type="button" id="previewRequestButton">Anteprima</button>
@@ -1257,12 +1363,23 @@
             <div class="surface">
               <div class="panel-heading">
                 <div>
+                  <p class="eyebrow">Spettacoli</p>
+                  <h3>Archivio per anno</h3>
+                </div>
+              </div>
+              <div id="archivedShowList" class="resource-list"></div>
+            </div>
+
+            <div class="surface">
+              <div class="panel-heading">
+                <div>
                   <p class="eyebrow">Database</p>
                   <h3>Backup locale</h3>
                 </div>
               </div>
               <div class="data-actions">
                 <button class="button button-primary" type="button" id="exportDataButton">Esporta Database</button>
+                <button class="button button-muted" type="button" id="exportCalendarButton">Esporta calendario .ics</button>
                 <button class="button button-muted" type="button" id="importDataButton">Importa Database</button>
                 <input class="hidden" id="importDataInput" type="file" accept="application/json,.json">
               </div>
@@ -1289,6 +1406,25 @@
             </div>
           </div>
         </section>
+
+        <div class="surface notes-card" id="notesCard">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Appunti</p>
+              <h3>Note rapide</h3>
+            </div>
+          </div>
+          <div class="notes-body">
+            <label>
+              Nuovo appunto
+              <textarea id="noteText" rows="2" placeholder="Scrivi qui un appunto..."></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="button button-primary" type="button" id="addNoteButton">Aggiungi appunto</button>
+            </div>
+            <div id="notesList" class="notes-list"></div>
+          </div>
+        </div>
 
                   <li>Per sicurezza, esporta un JSON prima di modifiche importanti alla programmazione.</li>
                 </ul>
@@ -1421,7 +1557,7 @@
             <span id="eventDateList" class="event-date-list"></span>
           </label>
           <button class="button button-muted" type="button" id="addEventDateButton">Aggiungi data</button>
-          <label>
+          <label class="event-room-field">
             Sala
             <select id="eventRoom"></select>
           </label>
@@ -1526,6 +1662,10 @@
       <div class="modal modal-wide">
         <button class="modal-close" type="button" data-close-modal aria-label="Chiudi">&times;</button>
         <div id="requestPreviewBody" class="request-preview-body"></div>
+        <label class="checkbox-row" style="margin: 12px 0 0; display: flex; gap: 8px; align-items: center;">
+          <input type="checkbox" id="requestPreviewIncludeQuote">
+          <span>Includi anche il preventivo in stampa</span>
+        </label>
         <div class="form-actions">
           <button class="button button-muted" type="button" data-close-modal>Chiudi anteprima</button>
           <button class="button button-muted" type="button" id="copyRequestPreviewButton">Copia appunti</button>

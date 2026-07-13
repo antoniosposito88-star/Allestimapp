@@ -1,0 +1,50 @@
+{
+  "name": "theater-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Theater Manager multi-platform app (web, Android, iOS, macOS, Windows)",
+  "main": "electron/main.js",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "cap:sync": "npm run build:web && npx cap sync",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "android": "npm run cap:sync && npx cap open android",
+    "ios": "npm run cap:sync && npx cap open ios",
+    "desktop:dev": "npm run build:web && electron .",
+    "desktop:build": "npm run build:web && electron-builder",
+    "desktop:build:mac": "npm run build:web && electron-builder --mac",
+    "desktop:build:win": "npm run build:web && electron-builder --win"
+  },
+  "build": {
+    "appId": "com.theatermanager.desktop",
+    "productName": "TheaterManager",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}
